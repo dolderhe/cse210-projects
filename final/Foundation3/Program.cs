@@ -25,8 +25,6 @@ class Program
         Wedding.DisplayStandard();
         BYUI.DisplayStandard();
         Picnic.DisplayStandard();
-    
-
 
     }
 }
