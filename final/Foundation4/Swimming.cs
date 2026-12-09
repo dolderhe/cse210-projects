@@ -8,18 +8,13 @@ class Swimming : BaseActivity
     {
         _numLaps = numLaps;
         SetActivity("Swimming");
+        CalculateDistance();
     }
 
     public override void CalculateDistance()
     {
-        double calcDistance = _numLaps * (50/1000) * .62;
+        double calcDistance = Math.Round(_numLaps * (50.0/1000) * .62, 2);
         SetDistance(calcDistance);
-    }
-
-    public override void GetSummary()
-    {
-    Console.WriteLine($"{GetDate()} {GetActivityName()} ({GetLength()})-Distance {GetDistance()} miles, Speed {CalculateSpeed()} mph, Pace: {CalculatePace()} min per mile");
-    
     }
 
 }

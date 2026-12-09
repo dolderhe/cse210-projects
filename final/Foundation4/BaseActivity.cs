@@ -3,11 +3,8 @@ class BaseActivity
     // Date and Length
     private string _date;
     private int _length; // in minutes
-
     private double _distance;
     private string _activity;
-    private List<BaseActivity> _activityList;
-
 
     public BaseActivity(string date, int length)
     {
@@ -46,24 +43,23 @@ class BaseActivity
     }
 
     // Distance, Speed, Pace METHODS
-    
     public virtual void CalculateDistance()
     {
         
     }
     public virtual double CalculateSpeed()
     {
-        return _distance / _length * 60;;
+        return Math.Round(_distance / _length * 60, 2);
     }
 
     public virtual double CalculatePace()
     {
-        return _length / _distance;
+        return Math.Round(_length / _distance, 2);
     } 
 
     // Summary (day month year activity (length)-Distance, Speed, Pace)
     public virtual void GetSummary()
     {
-        Console.WriteLine($"{GetDate()} {GetActivityName()} ({GetLength()})-Distance {GetDistance()} miles, Speed {CalculateSpeed()} mph, Pace: {CalculatePace()} min per mile");
+        Console.WriteLine($"{GetDate()} {GetActivityName()} ({GetLength()} min): Distance {GetDistance()} miles, Speed {CalculateSpeed()} mph, Pace: {CalculatePace()} min per mile");
     }
 }
